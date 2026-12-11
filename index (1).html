@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kazix Dev - Premium Panel</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    :root {
+        --primary-blue: #007BFF; --dark-blue: #0A192F; --light-blue: #00D2FF;
+        --bg-dark: #020C1B; --text-glow: 0 0 10px rgba(0, 210, 255, 0.5), 0 0 20px rgba(0, 210, 255, 0.3);
+    }
+    body { background-color: var(--bg-dark); color: #fff; height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+    .app-container { width: 100%; height: 100%; max-width: 480px; max-height: 850px; background: radial-gradient(circle at top, #0A2A4A 0%, var(--bg-dark) 80%); position: relative; overflow-y: auto; overflow-x: hidden; }
+    .app-container::-webkit-scrollbar { width: 5px; }
+    .app-container::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+    .page { display: none; height: 100%; flex-direction: column; padding: 25px; animation: fadeIn 0.4s ease-out; }
+    .page.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .auth-header { text-align: center; margin-top: 60px; margin-bottom: 40px; }
+    .auth-header h1 { font-size: 2.2rem; font-weight: 800; color: #fff; text-shadow: var(--text-glow); letter-spacing: 2px; }
+    .auth-header p { color: var(--light-blue); font-size: 0.9rem; margin-top: 5px; letter-spacing: 1px; }
+    .dev-badge { display: inline-block; background: var(--light-blue); color: #000; padding: 3px 10px; border-radius: 15px; font-size: 0.7rem; font-weight: bold; margin-top: 10px; }
+    .input-group { margin: 15px 0; }
+    .input-group label { display: block; font-size: 0.85rem; color: var(--light-blue); margin-bottom: 8px; font-weight: 600; }
+    .input-group input { width: 100%; padding: 15px; background: rgba(0, 123, 255, 0.05); border: 1px solid var(--primary-blue); border-radius: 8px; color: #fff; font-size: 1rem; outline: none; transition: 0.3s; }
+    .input-group input:focus { box-shadow: 0 0 15px rgba(0, 123, 255, 0.5); border-color: var(--light-blue); }
+    .btn { width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-primary { background: linear-gradient(90deg, var(--primary-blue), var(--light-blue)); color: #000; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); }
+    .btn-primary:active, .btn-send:active { transform: scale(0.97); }
+    .dashboard-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(0, 123, 255, 0.3); margin-bottom: 20px; }
+    .dashboard-header h2 { font-size: 1.4rem; text-shadow: var(--text-glow); }
+    .premium-badge { background: var(--light-blue); color: #000; padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; box-shadow: 0 0 10px var(--light-blue); }
+    .user-info { margin-bottom: 25px; }
+    .user-info h3 { color: #8892b0; font-size: 0.9rem; font-weight: 400; }
+    .user-info p { font-size: 1.2rem; font-weight: 600; color: var(--light-blue); }
+    .slider-container { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scroll-snap-type: x mandatory; }
+    .slider-container::-webkit-scrollbar { display: none; }
+    .bug-card { flex: 0 0 140px; scroll-snap-align: start; background: rgba(0, 123, 255, 0.08); border: 1px solid rgba(0, 123, 255, 0.4); border-radius: 12px; padding: 20px 10px; text-align: center; transition: 0.3s; cursor: pointer; }
+    .bug-card:active { background: rgba(0, 123, 255, 0.2); transform: scale(0.95); }
+    .bug-card.selected { border-color: var(--light-blue); box-shadow: 0 0 15px var(--light-blue); background: rgba(0, 210, 255, 0.1); }
+    .bug-card i { font-size: 2rem; margin-bottom: 10px; display: block; color: var(--light-blue); font-style: normal; }
+    .bug-card h4 { font-size: 0.8rem; font-weight: 600; color: #fff; margin-bottom: 5px; }
+    .bug-card span { font-size: 0.6rem; color: #8892b0; }
+    .btn-send { background: linear-gradient(90deg, #0056b3, #007BFF); color: #fff; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); margin-top: auto; margin-bottom: 20px; }
+    .console-box { background: #000; border: 1px solid var(--primary-blue); border-radius: 8px; padding: 10px; height: 120px; overflow-y: auto; font-family: monospace; font-size: 0.75rem; color: #00ff00; margin-top: 15px; box-shadow: inset 0 0 10px rgba(0, 123, 255, 0.2); }
+</style>
+</head>
+<body>
+<div class="app-container">
+    <div class="page active" id="page-login">
+        <div class="auth-header">
+            <h1>KAZIX PANEL</h1><p>Ocean Blue Premium</p><div class="dev-badge">ROLE: DEVELOPER</div>
+        </div>
+        <div class="input-group"><label>Username</label><input type="text" id="login-user" placeholder="Masukkan username" autocomplete="username"></div>
+        <div class="input-group"><label>Password</label><input type="password" id="login-pass" placeholder="Masukkan password" autocomplete="current-password"></div>
+        <button class="btn btn-primary" onclick="login()">LOGIN SYSTEM</button>
+    </div>
+    <div class="page" id="page-dashboard">
+        <div class="dashboard-header"><h2>BUG PANEL</h2><div class="premium-badge">⭐ PREMIUM</div></div>
+        <div class="user-info"><h3>Selamat datang, Developer</h3><p id="dash-username">Kazix</p></div>
+        <p style="color:#8892b0;font-size:.8rem;margin-bottom:10px">Pilih mode demo (Geser):</p>
+        <div class="slider-container" id="bug-slider">
+            <div class="bug-card selected" data-method="Amelia Demo" onclick="selectBug(this)"><i>💀</i><h4>Amelia</h4><span>Demo Mode</span></div>
+            <div class="bug-card" data-method="XProtex Demo" onclick="selectBug(this)"><i>🔥</i><h4>XProtex</h4><span>Demo Mode</span></div>
+            <div class="bug-card" data-method="Interactive Demo" onclick="selectBug(this)"><i>🧨</i><h4>Interactive</h4><span>UI Preview</span></div>
+            <div class="bug-card" data-method="Infinite Demo" onclick="selectBug(this)"><i>♾️</i><h4>Infinite</h4><span>Demo Mode</span></div>
+            <div class="bug-card" data-method="iOS Demo" onclick="selectBug(this)"><i>📱</i><h4>Blank iOS</h4><span>UI Preview</span></div>
+        </div>
+        <div class="input-group"><label>Nomor (opsional, hanya tampilan demo)</label><input type="text" id="target-num" placeholder="Contoh: 6281234567890" inputmode="numeric"></div>
+        <button class="btn btn-send" onclick="sendBug()">JALANKAN DEMO</button>
+        <div class="console-box" id="console" aria-live="polite"><div>&gt; Demo siap dijalankan. Tidak ada permintaan jaringan yang dikirim.</div></div>
+    </div>
+</div>
+<script>
+    function login() {
+        const user = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        // Kredensial contoh untuk prototipe lokal; jangan gunakan sebagai autentikasi produksi.
+        if (user === 'kazix' && pass === '1919') {
+            document.getElementById('dash-username').innerText = user.toUpperCase();
+            document.getElementById('page-login').classList.remove('active');
+            document.getElementById('page-dashboard').classList.add('active');
+        } else {
+            alert('ACCESS DENIED! Username atau Password Salah.');
+        }
+    }
+    let selectedMethod = 'Amelia Demo';
+    function selectBug(element) {
+        document.querySelectorAll('.bug-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedMethod = element.getAttribute('data-method');
+    }
+    function sendBug() {
+        const consoleEl = document.getElementById('console');
+        const line = document.createElement('div');
+        line.textContent = '> [DEMO] ' + selectedMethod + ' dipilih. Tidak ada target yang dihubungi dan tidak ada serangan dijalankan.';
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+</script>
+</body>
+</html>
